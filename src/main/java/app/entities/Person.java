@@ -3,6 +3,7 @@ package app.entities;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -10,9 +11,10 @@ import java.util.Set;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@Builder
 @ToString
 @Entity
+@Builder
+
 public class Person
 {
     @Id
@@ -30,6 +32,20 @@ public class Person
     @OneToMany(mappedBy = "person", cascade = CascadeType.ALL)
     @Builder.Default  // <---- This one is necessary with @Builder
     private Set<Fee> fees = new HashSet<>();
+
+    @OneToMany(mappedBy = "person", cascade = CascadeType.PERSIST)
+    @Builder.Default
+    private Set<PersonEvent> events = new HashSet<>();
+
+
+    // Uni-directional add
+
+    public void addEvent(Person person, Event event, LocalDate signupDate, int eventFee){
+
+        PersonEvent personEvent = new PersonEvent(person, event, signupDate, eventFee);
+        this.events.add(personEvent);
+    }
+
 
     // Bi-directional update
 
